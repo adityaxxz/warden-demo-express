@@ -7,7 +7,7 @@ export function registerAdmin(app: Express): void {
     res.json({ size: cache.size });
   });
 
-  app.del("/admin/cache", (_req, res) => {
+  app.delete("/admin/cache", (_req, res) => {
     cache.clear();
     res.sendStatus(204);
   });
