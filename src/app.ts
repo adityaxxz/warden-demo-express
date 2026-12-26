@@ -35,6 +35,7 @@ export const allRoutes: RegisterRoutes[] = [
 /** Build the app. Tests pass only the route modules they exercise. */
 export function createApp(routes: RegisterRoutes[] = allRoutes): Express {
   const app = express();
+  app.set("query parser", "extended");
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
   for (const register of routes) {
