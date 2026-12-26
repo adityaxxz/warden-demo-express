@@ -22,7 +22,7 @@ export function registerItems(app: Express): void {
     res.status(201).json(item);
   });
 
-  app.del("/items/:id", (req, res) => {
+  app.delete("/items/:id", (req, res) => {
     const removed = items.delete(Number(req.params.id));
     res.sendStatus(removed ? 204 : 404);
   });

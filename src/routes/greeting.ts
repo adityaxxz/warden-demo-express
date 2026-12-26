@@ -4,7 +4,7 @@ const greetings: Record<string, string> = { en: "Hello", fr: "Bonjour", de: "Hal
 
 export function registerGreeting(app: Express): void {
   app.get("/greeting", (req, res) => {
-    const lang = req.acceptsLanguage("en", "fr", "de") || "en";
+    const lang = req.acceptsLanguages("en", "fr", "de") || "en";
     res.json({ lang, text: greetings[lang] });
   });
 }

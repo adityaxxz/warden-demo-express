@@ -7,7 +7,7 @@ const users: Record<string, { name: string }> = {
 
 export function registerUsers(app: Express): void {
   app.get("/users/:handle", (req, res) => {
-    const user = users[req.param("handle")];
+    const user = users[req.params.handle];
     if (!user) {
       res.sendStatus(404);
       return;

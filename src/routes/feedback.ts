@@ -5,6 +5,6 @@ const received: string[] = [];
 export function registerFeedback(app: Express): void {
   app.post("/feedback", (req, res) => {
     received.push(String(req.body.message ?? ""));
-    res.redirect("back");
+    res.redirect(req.get("Referrer") || "/");
   });
 }
